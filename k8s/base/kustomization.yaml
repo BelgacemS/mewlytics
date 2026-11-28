@@ -7,4 +7,5 @@ labels:
 resources:
   - namespace.yaml
   - catalog
+  - auth
   - istio

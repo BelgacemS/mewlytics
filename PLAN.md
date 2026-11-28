@@ -227,7 +227,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
   - Vérification : tests (mot de passe faux, doublon, jeton expiré, JWKS lisible par `jwt.PyJWKClient`) ; `curl` en local.
   - Dépend de : 3.
 
-- [ ] 9. `auth` dans le cluster
+- [x] 9. `auth` dans le cluster
   - Objectif :
     - `scripts/gen-jwt-keys.sh` génère les clés. `scripts/create-secrets.sh` les range dans un Secret et reste idempotent : il ne régénère pas une clé déjà présente. Le Secret du cluster est la source de vérité ;
     - image ajoutée à la CI ;
