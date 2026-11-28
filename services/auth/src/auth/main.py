@@ -80,6 +80,8 @@ app = FastAPI(
 app.include_router(router)
 
 
+# async, so it runs on the event loop: the probes still get an answer when
+# every threadpool thread waits for an argon2 slot
 @app.get("/healthz")
-def healthz() -> dict[str, str]:
+async def healthz() -> dict[str, str]:
     return {"status": "ok"}

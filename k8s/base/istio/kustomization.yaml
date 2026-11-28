@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - gateway.yaml
   - catalog-route.yaml
+  - auth-route.yaml

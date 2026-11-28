@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  labels:
+    app.kubernetes.io/name: auth
+spec:
+  # One replica: the in-memory database lives in the pod
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: auth
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: auth
+    spec:
+      # Pod level, so that it also covers the containers Istio injects
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        # Makes the key file group-readable by the app user, see the volume below
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: auth
+          # Tag set by the overlays
+          image: docker.io/belgacems/mewlytics-auth
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: AUTH_PRIVATE_KEY_FILE
+              value: /etc/auth/jwt/private.pem
+            # Checked by whoever verifies the tokens
+            - name: AUTH_ISSUER
+              value: mewlytics-auth
+            - name: AUTH_TOKEN_TTL_SECONDS
+              value: "3600"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            # 64Mi at start, 107Mi once both argon2 threads have hashed,
+            # stable up to 60 concurrent logins (measured at step 9)
+            requests:
+              cpu: 50m
+              memory: 112Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: jwt
+              mountPath: /etc/auth/jwt
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        # Created by scripts/create-secrets.sh. Only the private key is mounted,
+        # owner-only, and fsGroup adds group read for the app user.
+        - name: jwt
+          secret:
+            secretName: auth-jwt
+            defaultMode: 0400
+            items:
+              - key: private.pem
+                path: private.pem
