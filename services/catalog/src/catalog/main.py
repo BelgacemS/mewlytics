@@ -1,3 +1,4 @@
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import UTC
@@ -8,6 +9,7 @@ from sqlalchemy import Select, select
 from sqlalchemy.orm import selectinload
 
 from catalog.db import init_db, session_scope
+from catalog.grpc_service import create_server
 from catalog.models import Entry, Match, TeamMember, Tournament
 from catalog.schemas import (
     Source,
@@ -128,7 +130,14 @@ def list_my_tournaments(
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.verifier = TokenVerifier.from_env()
     init_db()
+    # start() returns at once: the server runs on its own threads, and
+    # wait_for_termination() would block the event loop
+    server, app.state.grpc_port = create_server(
+        f"[::]:{os.environ.get('GRPC_PORT', '50051')}"
+    )
+    server.start()
     yield
+    server.stop(grace=5).wait()
 
 
 app = FastAPI(

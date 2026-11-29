@@ -12,3 +12,8 @@ spec:
     - name: http
       port: 8000
       targetPort: http
+    # Not routed by the gateway: internal callers only
+    - name: grpc
+      port: 50051
+      targetPort: grpc
+      appProtocol: grpc

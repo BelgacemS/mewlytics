@@ -17,6 +17,12 @@ from catalog.main import app
 from catalog.models import Base, Entry, Match, Player, TeamMember, Tournament
 
 
+@pytest.fixture(autouse=True)
+def free_grpc_port(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The app starts its gRPC server in the lifespan: never on the real port
+    monkeypatch.setenv("GRPC_PORT", "0")
+
+
 @pytest.fixture
 def tables() -> Iterator[None]:
     init_db()
