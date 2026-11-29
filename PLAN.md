@@ -10,7 +10,7 @@ Une application en microservices sur les tournois Pokémon VGC, format M-C. Elle
 Objectif de notation : la grille du cours jusqu'au palier 18, puis le bonus cloud.
 
 Critère de réussite global, depuis un clone neuf :
-- La chaîne suivante déploie l'application à partir des images Docker Hub : `scripts/bootstrap-minikube.sh`, `scripts/create-secrets.sh`, `scripts/deploy.sh local`, puis `scripts/ingest.sh initial` (tournois, puis Pokédex).
+- La chaîne suivante déploie l'application à partir des images Docker Hub : `scripts/bootstrap-minikube.sh`, `scripts/create-secrets.sh`, `scripts/deploy.sh local`, puis `scripts/ingest.sh initial` (tournois, puis Pokédex ; environ 3 h, durée fixée par le quota de l'API Limitless).
 - `https://<ip-gateway>/` affiche les tournois, les statistiques et les trois tier lists, et permet de s'inscrire et de saisir un tournoi.
 - `scripts/check-security.sh` (contrôles des étapes 20 à 26) passe.
 - `uv run --package analytics python -m analytics.export --until <date de gel>`, puis `uv run --package analytics python -m analytics.evaluate --until <date de gel>`, reproduisent le tableau de résultats du rapport, au hash du snapshot près.
@@ -40,6 +40,7 @@ Critère de réussite global, depuis un clone neuf :
 |---|---|---|
 | Services | Python 3.12, FastAPI, uvicorn (un worker) | validation et OpenAPI intégrées, peu de code |
 | Environnement | workspace uv : un `pyproject.toml` par service, un seul `uv.lock`. Commandes `uv sync --all-packages` et `uv run --package <svc> ...` | versions identiques entre services |
+| Débit Limitless | une requête toutes les 6 s, et attente du renouvellement si l'en-tête `ratelimit` annonce un quota épuisé | l'API annonce 50 requêtes par 5 minutes. Avec 3 requêtes par tournoi, le chargement complet prend environ 3 h (627 tournois M-C au 29/11/2026) |
 | Base | SQLAlchemy 2.x et `DATABASE_URL`. SQLite en mémoire pour les tests et les paliers 10 à 14 (`StaticPool`, écritures sous un verrou global), puis MySQL 8.4 | même code ; c'est le « en mémoire d'abord » demandé par l'énoncé |
 | Base par service | une instance MySQL, un schéma et un utilisateur par service | isolation sans trois serveurs en RAM |
 | Liens internes | REST de `catalog` vers `auth` (JWKS) et d'`ingestion` vers `analytics` (refresh) ; gRPC (`grpc.server` synchrone) d'`ingestion` et d'`analytics` vers `catalog` | palier 14 atteint sans gRPC ; gRPC rapporte le bonus avec un contrat typé et du streaming |
@@ -271,7 +272,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
 
 - [x] 12. Client et parsing Limitless
   - Objectif :
-    - client httpx : pagination, une requête par seconde, retries ;
+    - client httpx2 : pagination, 6 s entre deux requêtes (quota de 50 requêtes par 5 minutes, annoncé par l'en-tête `ratelimit`), retries ;
     - fonctions de parsing pures :
       - calcul de l'identifiant canonique avec `species_map.csv` ;
       - exclusion des égalités, des doubles défaites, des byes et des `winner = -1` sans adversaire ;
@@ -296,14 +297,13 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
     - image ajoutée à la CI ;
     - ServiceAccount dédié ;
     - CronJob quotidien sur une fenêtre glissante (`--since` à J-3), avec `concurrencyPolicy: Forbid` ;
-    - les Jobs manuels restent hors de `k8s/base`. `scripts/ingest.sh initial|pokedex` fait `kubectl delete job <nom> --ignore-not-found`, puis `kubectl create -f` sur le manifeste rendu par `kubectl kustomize k8s/jobs/<env>` avec le tag courant. Le mode `initial` charge les tournois depuis le 12/09/2026.
+    - les Jobs manuels restent hors de `k8s/base`. `scripts/ingest.sh initial|pokedex` fait `kubectl delete job <nom> --ignore-not-found`, puis `kubectl create -f` sur le manifeste rendu par `kubectl kustomize k8s/jobs/<env>` avec le tag courant. Le mode `initial` charge les tournois depuis le 12/09/2026, ou depuis `--since <date>`.
   - Fichiers : `services/ingestion/Dockerfile`, `k8s/base/ingestion/`, `k8s/jobs/`, `scripts/ingest.sh`, `README.md`.
   - Vérification :
-    - `scripts/ingest.sh initial` se termine en Completed (le sidecar s'arrête) ;
-    - les tournois sont visibles via la gateway ;
-    - la durée du chargement initial (environ 30 min attendues) est notée dans le README.
+    - `scripts/ingest.sh initial --since <J-3>` se termine en Completed (le sidecar s'arrête) ;
+    - les tournois sont visibles via la gateway.
     
-    Jusqu'à l'étape 18, les données sont perdues à chaque redémarrage de `catalog`.
+    Jusqu'à l'étape 18, les données sont perdues à chaque redémarrage de `catalog`. Le chargement complet (environ 3 h) n'est donc lancé qu'à l'étape 18.
   - Dépend de : 7, 13.
 
 - [ ] 15. Statistiques descriptives dans `analytics`
@@ -320,7 +320,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
   - Objectif : image ajoutée à la CI, Deployment, route `/api/stats`, et `ANALYTICS_URL` passé au CronJob et aux Jobs d'ingestion.
   - Fichiers : `k8s/base/analytics/`, `k8s/base/ingestion/`, `k8s/jobs/`.
   - Vérification :
-    - après `scripts/ingest.sh initial`, `curl /api/stats/pokemon` via la gateway renvoie des données, sans redémarrer `analytics` ;
+    - après `scripts/ingest.sh initial --since <J-3>`, `curl /api/stats/pokemon` via la gateway renvoie des données, sans redémarrer `analytics` ;
     - le graphe Kiali montre analytics -> catalog (gRPC) et ingestion -> analytics.
   - Dépend de : 7, 14, 15.
 
@@ -348,10 +348,12 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
     - `DATABASE_URL` lue depuis un Secret, avec PyMySQL ;
     - un helper d'upsert qui gère les deux dialectes ;
     - `analytics` sert ses résultats depuis son schéma, et ne recalcule au démarrage que si ce schéma est vide ;
-    - un job CI avec MySQL (`pytest -m mysql`).
-  - Fichiers : `services/*/src/*/db.py`, `k8s/base/*/`, `.github/workflows/ci.yml`.
+    - un job CI avec MySQL (`pytest -m mysql`) ;
+    - une fois les données persistées, le chargement complet : `scripts/ingest.sh initial`, sans `--since`.
+  - Fichiers : `services/*/src/*/db.py`, `k8s/base/*/`, `.github/workflows/ci.yml`, `README.md`.
   - Vérification :
     - après suppression du pod `catalog`, puis du pod `mysql`, les données sont toujours là ;
+    - le chargement complet se termine en Completed, et sa durée est notée dans le README ;
     - après un redémarrage d'`analytics`, les statistiques répondent immédiatement ;
     - CI verte.
 
@@ -435,7 +437,7 @@ Chaque étape de cette section ajoute ses contrôles à `scripts/check-security.
   - Vérification :
     - le dry-run du label ne renvoie aucun avertissement ;
     - après le label, `kubectl rollout restart` de tous les Deployments et StatefulSets, puis tous les pods sont Ready ;
-    - `scripts/ingest.sh initial` se termine en Completed ;
+    - `scripts/ingest.sh initial --since <J-3>` se termine en Completed ;
     - un pod privilégié est rejeté ;
     - `scripts/check-security.sh` passe en entier.
 
@@ -486,7 +488,7 @@ Chaque étape de cette section ajoute ses contrôles à `scripts/check-security.
 - [ ] 30. GKE : application, captures, suppression
   - Objectif :
     - overlay `gke` avec des requests CPU réduites ;
-    - déploiement depuis Docker Hub, secrets, `scripts/ingest.sh initial`, IP publique, TLS ;
+    - déploiement depuis Docker Hub, secrets, `scripts/ingest.sh initial --since <J-7>` (une fenêtre courte limite la durée de vie du cluster), IP publique, TLS ;
     - captures ;
     - suppression du cluster.
   - Vérification :
@@ -685,7 +687,7 @@ On ne coupe jamais l'étape 11 (gRPC), les étapes 20 à 26 (sécurité) ni les 
 | Jobs immuables | étape 14 | Jobs hors kustomization, supprimés puis recréés par `scripts/ingest.sh` |
 | β fixés par le prior (joueurs qui gardent leur équipe) | diagnostics des étapes 31 et 35, contrôle négatif de l'étape 33 | le rapporter ; sensibilité à s ; mention « peu d'information » |
 | Changement de format pendant le projet | nouveaux tournois sous un autre code | modèle figé sur M-C, ingestion paramétrée par le format |
-| API Limitless modifiée ou débit limité | erreurs à l'ingestion, hash du snapshot modifié | une requête par seconde, retries, fenêtre glissante |
+| API Limitless modifiée ou débit limité | erreurs à l'ingestion, hash du snapshot modifié | 6 s entre deux requêtes d'après l'en-tête `ratelimit`, retries, fenêtre glissante, chargement complet une seule fois après l'étape 18 |
 | Chaîne d'approvisionnement de la CI | revue du workflow | actions épinglées par SHA, image Trivy épinglée par digest, permissions minimales, Trivy sans secrets |
 | Limites de pull de Docker Hub | `ErrImagePull` | images de développement construites dans le cluster |
 | Crédit d'essai Google Cloud limité à 90 jours | | activer l'essai seulement à l'étape 29 |
