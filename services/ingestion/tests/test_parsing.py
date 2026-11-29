@@ -170,3 +170,13 @@ def test_unmapped_mega_stone_reported(load, species: SpeciesMap) -> None:
     team = parse_team(decklist, species, report)
     assert team[1].species == "fakemon"
     assert report.unmapped_stones == {"fakemon + Fakemonite": 1}
+
+
+def test_match_with_player_without_entry_dropped(load, parse) -> None:
+    pairings = load("swiss-bracket", "pairings")
+    pairings[1]["player2"] = "not-in-standings"
+    tournament, report = parse("swiss-bracket", pairings=pairings)
+    assert report.excluded_pairings["player_without_entry"] == 1
+    assert len(tournament.matches) == 4
+    handles = {e.player for e in tournament.entries}
+    assert all({m.player1, m.player2} <= handles for m in tournament.matches)

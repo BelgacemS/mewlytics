@@ -168,13 +168,20 @@ def parse_entries(
 
 
 def parse_matches(
-    pairings: list[Json], best_of: dict[int, int], report: Report
+    pairings: list[Json], best_of: dict[int, int], players: set[str], report: Report
 ) -> tuple[Match, ...]:
+    """Decided matches between two players of the standings.
+
+    catalog does not check that the players of a match have an entry in the
+    tournament, so a pairing with an unknown player is dropped here.
+    """
     matches = []
     for p in pairings:
         reason = exclusion_reason(p)
         if reason is None and p["phase"] not in best_of:
             reason = "unknown_phase"
+        if reason is None and not {p["player1"], p["player2"]} <= players:
+            reason = "player_without_entry"
         if reason is not None:
             report.excluded_pairings[reason] += 1
             continue
@@ -204,7 +211,8 @@ def parse_tournament(
     if not is_finished(date, standings, pairings, now):
         return None, report
     best_of = best_of_by_phase(details)
-    matches = parse_matches(pairings, best_of, report)
+    entries = parse_entries(standings, species, report)
+    matches = parse_matches(pairings, best_of, {e.player for e in entries}, report)
     tournament = Tournament(
         external_id=details["id"],
         name=details["name"],
@@ -213,7 +221,7 @@ def parse_tournament(
         organizer=(details.get("organizer") or {}).get("name"),
         player_count=details["players"],
         mixed_best_of=len({m.best_of for m in matches}) > 1,
-        entries=parse_entries(standings, species, report),
+        entries=entries,
         matches=matches,
     )
     return tournament, report
