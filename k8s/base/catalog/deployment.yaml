@@ -29,6 +29,12 @@ spec:
           ports:
             - name: http
               containerPort: 8000
+          env:
+            # Keys that verify the access tokens, fetched from auth in the mesh
+            - name: AUTH_JWKS_URL
+              value: http://auth:8000/api/auth/.well-known/jwks.json
+            - name: AUTH_ISSUER
+              value: mewlytics-auth
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

@@ -240,7 +240,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
     - le dry-run du label `enforce` ne renvoie aucun avertissement.
   - Dépend de : 7, 8.
 
-- [ ] 10. Tournois saisis par les utilisateurs
+- [x] 10. Tournois saisis par les utilisateurs
   - Objectif :
     - `POST /api/catalog/me/tournaments` (vainqueur et son équipe, ou top 16) et `GET /api/catalog/me/tournaments`, en `def` parce que `PyJWKClient` est synchrone ;
     - `catalog` récupère le JWKS chez `auth` en REST interne et le garde en cache ;
