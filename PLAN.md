@@ -98,6 +98,8 @@ Job ingestion pokedex             --gRPC StreamEntries puis UpsertSpecies--> cat
   - Exemples : `Init repository`, `Skip pairings without opponent`.
   - Pas de corps de commit sans vrai besoin, pas de trailer.
 - Fin d'étape vérifiée : on coche la case de l'étape dans `PLAN.md`, puis commit sur la branche de l'étape (le commit contient le plan à jour) et merge dans `dev`. Le push et le merge de `dev` dans `main` se font sur demande.
+- Avant chaque tag de palier : audit du diff depuis le tag précédent (bugs, sécurité, écarts avec le plan, documentation). Les corrections passent par une branche `fix/review-<version>`, mergée dans `dev` avant le tag.
+- Avant chaque tag de palier, après l'audit : mise à jour de `docs/report-notes.md` (ce qui est atteint, preuves et captures, choix à justifier, mesures).
 - On prévient l'autre avant de commencer une étape. Une étape dont toutes les dépendances sont cochées peut se faire en parallèle d'une autre.
 - Ignorés par git :
   - `idee.md`, `sujet.pdf` ;
@@ -215,7 +217,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
 
 ### D. Palier 14 : deux services reliés
 
-- [ ] 8. Service `auth` en local
+- [x] 8. Service `auth` en local
   - Objectif :
     - `POST /api/auth/register` ;
     - `POST /api/auth/login`, qui renvoie un JWT RS256 avec `iss`, `kid` et une expiration ;
@@ -225,7 +227,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
   - Vérification : tests (mot de passe faux, doublon, jeton expiré, JWKS lisible par `jwt.PyJWKClient`) ; `curl` en local.
   - Dépend de : 3.
 
-- [ ] 9. `auth` dans le cluster
+- [x] 9. `auth` dans le cluster
   - Objectif :
     - `scripts/gen-jwt-keys.sh` génère les clés. `scripts/create-secrets.sh` les range dans un Secret et reste idempotent : il ne régénère pas une clé déjà présente. Le Secret du cluster est la source de vérité ;
     - image ajoutée à la CI ;
@@ -238,7 +240,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
     - le dry-run du label `enforce` ne renvoie aucun avertissement.
   - Dépend de : 7, 8.
 
-- [ ] 10. Tournois saisis par les utilisateurs
+- [x] 10. Tournois saisis par les utilisateurs
   - Objectif :
     - `POST /api/catalog/me/tournaments` (vainqueur et son équipe, ou top 16) et `GET /api/catalog/me/tournaments`, en `def` parce que `PyJWKClient` est synchrone ;
     - `catalog` récupère le JWKS chez `auth` en REST interne et le garde en cache ;
@@ -423,7 +425,9 @@ Chaque étape de cette section ajoute ses contrôles à `scripts/check-security.
     - certificat auto-signé généré par `scripts/gen-certs.sh`, idempotent et appelé par `create-secrets.sh` ;
     - Secret TLS et listener `https` ;
     - les HTTPRoute de l'application passent en `sectionName: https` ;
-    - une HTTPRoute séparée sur le listener `http` porte le filtre `RequestRedirect` (`scheme: https`, `statusCode: 301`).
+    - une HTTPRoute séparée sur le listener `http` porte le filtre `RequestRedirect` (`scheme: https`, `statusCode: 301`) ;
+    - retrait des en-têtes `server: istio-envoy` et `x-envoy-upstream-service-time` dans les réponses de la gateway ;
+    - décider si la doc Swagger de catalog (`/api/catalog/docs`, `/api/catalog/openapi.json`) reste publique.
   - Vérification, par `scripts/check-security.sh` : `curl -k https://<ip>/api/catalog/tournaments` répond ; `curl -I http://<ip>/api/catalog/tournaments` renvoie 301.
 
 - [ ] 25. PSA en `enforce`
@@ -469,6 +473,7 @@ Chaque étape de cette section ajoute ses contrôles à `scripts/check-security.
     - script de création : cluster zonal Standard, 2 nœuds `e2-medium`, `--workload-pool=<projet>.svc.id.goog` (une des options qui activent le CNI sur GKE selon la doc Istio CNI) ;
     - CRD Gateway API de la même version qu'en local, ou `--gateway-api=standard` ;
     - Istio avec `values.global.platform=gke` et le même seccomp de gateway qu'en local ;
+    - le Service `gateway-istio` n'expose pas le port de santé 15021 sur l'IP publique ;
     - alerte budgétaire sur le coût avant crédits.
     
     L'essai Google Cloud n'est activé qu'à cette étape.
@@ -635,6 +640,7 @@ Chaque étape de cette section ajoute ses contrôles à `scripts/check-security.
 
 - [ ] 43. Rapport
   - Objectif :
+    - rédigé à partir de `docs/report-notes.md` ;
     - tableau « palier, preuve (commande, capture) » ;
     - schéma d'architecture ;
     - une phrase sur le choix de la Gateway API plutôt que `VirtualService` ;

@@ -44,11 +44,14 @@ Stop the cluster between sessions with `minikube stop`. The first run of `script
 
 ### Deploy
 
-Deploy the images published on Docker Hub, at the tags set in `k8s/overlays/local`:
+Create the Secrets once per cluster, then deploy the images published on Docker Hub, at the tags set in `k8s/overlays/local`:
 
 ```sh
+scripts/create-secrets.sh
 scripts/deploy.sh local
 ```
+
+`scripts/create-secrets.sh` keeps any Secret already in the cluster, so it can be run again safely. The JWT signing key only lives in the `auth-jwt` Secret: deleting it, or the cluster, invalidates every token issued.
 
 To try local changes, build a service inside minikube and deploy that build instead:
 
@@ -63,7 +66,11 @@ The application is reached through the Istio gateway, which gets an address once
 ```sh
 minikube tunnel
 curl http://127.0.0.1/api/catalog/tournaments
+curl -H 'content-type: application/json' -d '{"username":"alice","password":"correct horse"}' http://127.0.0.1/api/auth/register
+curl -H 'content-type: application/json' -d '{"username":"alice","password":"correct horse"}' http://127.0.0.1/api/auth/login
 ```
+
+Istio renews the mTLS certificates of the sidecars every day. After the Mac has slept for long, they may have expired without being renewed, and calls between services then fail with `503 upstream connect error`. Check with `istioctl proxy-config secret deploy/<svc> -n mewlytics` and restart the pods: `kubectl -n mewlytics rollout restart deploy`.
 
 ### Memory
 

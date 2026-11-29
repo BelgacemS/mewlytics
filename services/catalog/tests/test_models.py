@@ -91,3 +91,30 @@ def test_failed_transaction_is_rolled_back(tables: None) -> None:
         )
     with session_scope() as session:
         assert session.scalars(select(Tournament)).all() == []
+
+
+def test_user_tournament_needs_a_submitter(tables: None) -> None:
+    t = make_tournament()
+    t.source = "user"
+    with pytest.raises(IntegrityError), session_scope() as session:
+        session.add(t)
+
+
+def test_unknown_source_rejected(tables: None) -> None:
+    t = make_tournament()
+    t.source = "scraped"
+    with pytest.raises(IntegrityError), session_scope() as session:
+        session.add(t)
+
+
+def test_entries_without_player(tables: None) -> None:
+    t = make_tournament()
+    t.source, t.verified, t.submitted_by = "user", False, "1"
+    t.entries = [
+        Entry(name=n, country=None, placing=p) for n, p in [("Paul", 1), ("Zoé", 2)]
+    ]
+    with session_scope() as session:
+        session.add(t)
+    with session_scope() as session:
+        rows = session.execute(select(Entry.player_id, Entry.wins)).all()
+    assert [tuple(r) for r in rows] == [(None, None), (None, None)]

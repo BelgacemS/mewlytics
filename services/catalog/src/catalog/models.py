@@ -46,10 +46,25 @@ class Base(DeclarativeBase):
 
 class Tournament(Base):
     __tablename__ = "tournaments"
+    __table_args__ = (
+        CheckConstraint(
+            "source IN ('limitless', 'user')", name="ck_tournaments_source"
+        ),
+        CheckConstraint(
+            "source <> 'user' OR submitted_by IS NOT NULL",
+            name="ck_tournaments_submitter",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     # Limitless tournament id, null for tournaments entered by users
     external_id: Mapped[str | None] = mapped_column(String(64), unique=True)
+    source: Mapped[str] = mapped_column(String(16), default="limitless")
+    # User tournaments are not checked against any official record
+    verified: Mapped[bool] = mapped_column(default=True)
+    # Subject of the access token of the user who entered it (an auth user
+    # id, kept as a string: auth owns its own database)
+    submitted_by: Mapped[str | None] = mapped_column(String(64), index=True)
     name: Mapped[str] = mapped_column(String(200))
     # Scheduled start
     date: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
@@ -86,17 +101,21 @@ class Entry(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     tournament_id: Mapped[int] = mapped_column(ForeignKey("tournaments.id"))
-    player_id: Mapped[int] = mapped_column(ForeignKey("players.id"), index=True)
+    # Null in tournaments entered by users: a name typed by hand is not tied to
+    # a Limitless account, whose skill the model estimates
+    player_id: Mapped[int | None] = mapped_column(ForeignKey("players.id"), index=True)
     # Display name and country can change between tournaments
     name: Mapped[str] = mapped_column(String(100))
     country: Mapped[str | None] = mapped_column(String(2))
     placing: Mapped[int | None]
-    wins: Mapped[int] = mapped_column(default=0)
-    losses: Mapped[int] = mapped_column(default=0)
-    ties: Mapped[int] = mapped_column(default=0)
+    # Null when unknown, which users may leave out. No default: the ORM would
+    # also apply it to an explicit None
+    wins: Mapped[int | None]
+    losses: Mapped[int | None]
+    ties: Mapped[int | None]
 
     tournament: Mapped[Tournament] = relationship(back_populates="entries")
-    player: Mapped[Player] = relationship()
+    player: Mapped[Player | None] = relationship()
     team: Mapped[list[TeamMember]] = relationship(
         back_populates="entry",
         cascade="all, delete-orphan",
