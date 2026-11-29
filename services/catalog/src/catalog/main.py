@@ -1,35 +1,53 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC
 from typing import Annotated
 
-from fastapi import APIRouter, FastAPI, HTTPException, Query
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, status
+from sqlalchemy import Select, select
 from sqlalchemy.orm import selectinload
 
 from catalog.db import init_db, session_scope
-from catalog.models import Entry, Match, Tournament
-from catalog.schemas import TournamentDetail, TournamentSummary
+from catalog.models import Entry, Match, TeamMember, Tournament
+from catalog.schemas import (
+    Source,
+    TournamentDetail,
+    TournamentIn,
+    TournamentSummary,
+)
+from catalog.security import TokenVerifier, User, current_user
 
 # Endpoints are plain `def`: FastAPI runs them in its threadpool, and the ORM
 # objects are converted to schemas inside the session, never after it closes.
 
 router = APIRouter(prefix="/api/catalog")
+me_router = APIRouter(prefix="/api/catalog/me")
+
+Limit = Annotated[int, Query(ge=1, le=200)]
+Offset = Annotated[int, Query(ge=0)]
 
 
-@router.get("/tournaments")
-def list_tournaments(
-    limit: Annotated[int, Query(ge=1, le=200)] = 50,
-    offset: Annotated[int, Query(ge=0)] = 0,
+def _summaries(
+    stmt: Select[tuple[Tournament]], limit: int, offset: int
 ) -> list[TournamentSummary]:
-    """Tournaments, most recent first."""
     stmt = (
-        select(Tournament)
-        .order_by(Tournament.date.desc(), Tournament.id.desc())
+        stmt.order_by(Tournament.date.desc(), Tournament.id.desc())
         .limit(limit)
         .offset(offset)
     )
     with session_scope() as session:
         return [TournamentSummary.model_validate(t) for t in session.scalars(stmt)]
+
+
+@router.get("/tournaments")
+def list_tournaments(
+    limit: Limit = 50, offset: Offset = 0, source: Source | None = None
+) -> list[TournamentSummary]:
+    """Tournaments, most recent first, from Limitless and entered by users."""
+    stmt = select(Tournament)
+    if source is not None:
+        stmt = stmt.where(Tournament.source == source)
+    return _summaries(stmt, limit, offset)
 
 
 @router.get("/tournaments/{tournament_id}")
@@ -56,8 +74,59 @@ def get_tournament(tournament_id: int) -> TournamentDetail:
         return TournamentDetail.model_validate(tournament)
 
 
+@me_router.post("/tournaments", status_code=status.HTTP_201_CREATED)
+def create_my_tournament(
+    body: TournamentIn, user: Annotated[User, Depends(current_user)]
+) -> TournamentDetail:
+    """Enter a local tournament. It stays unverified."""
+    tournament = Tournament(
+        name=body.name,
+        # In UTC, as read back from the database
+        date=body.date.astimezone(UTC),
+        format=body.format,
+        organizer=body.organizer,
+        player_count=body.player_count,
+        source="user",
+        verified=False,
+        submitted_by=user.id,
+        # Sorted here because the response is built from these objects, not
+        # reloaded with the ordering of the relationship
+        entries=[
+            Entry(
+                name=e.name,
+                country=e.country,
+                placing=e.placing,
+                wins=e.wins,
+                losses=e.losses,
+                ties=e.ties,
+                team=[
+                    TeamMember(slot=slot, **m.model_dump())
+                    for slot, m in enumerate(e.team, start=1)
+                ],
+            )
+            for e in sorted(body.entries, key=lambda e: e.placing)
+        ],
+    )
+    with session_scope() as session:
+        session.add(tournament)
+        session.flush()
+        return TournamentDetail.model_validate(tournament)
+
+
+@me_router.get("/tournaments")
+def list_my_tournaments(
+    user: Annotated[User, Depends(current_user)],
+    limit: Limit = 50,
+    offset: Offset = 0,
+) -> list[TournamentSummary]:
+    """Tournaments entered by the current user, most recent first."""
+    stmt = select(Tournament).where(Tournament.submitted_by == user.id)
+    return _summaries(stmt, limit, offset)
+
+
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    app.state.verifier = TokenVerifier.from_env()
     init_db()
     yield
 
@@ -71,6 +140,7 @@ app = FastAPI(
     redoc_url=None,
 )
 app.include_router(router)
+app.include_router(me_router)
 
 
 @app.get("/healthz")
