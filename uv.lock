@@ -519,7 +519,9 @@ name = "ingestion"
 version = "0.1.0"
 source = { editable = "services/ingestion" }
 dependencies = [
+    { name = "grpcio" },
     { name = "httpx2" },
+    { name = "mewlytics-proto" },
 ]
 
 [package.dev-dependencies]
@@ -528,7 +530,11 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "httpx2", specifier = ">=2.13.1" }]
+requires-dist = [
+    { name = "grpcio", specifier = ">=1.85.4" },
+    { name = "httpx2", specifier = ">=2.13.1" },
+    { name = "mewlytics-proto", editable = "libs/proto" },
+]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=9.1.1" }]

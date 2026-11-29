@@ -284,7 +284,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
   - Hors périmètre : l'envoi vers `catalog`.
   - Dépend de : 1.
 
-- [ ] 13. Envoi vers `catalog` et CLI
+- [x] 13. Envoi vers `catalog` et CLI
   - Objectif :
     - conversion en messages proto et upsert idempotent ;
     - `python -m ingestion tournaments --format M-C --since <date>` ;
