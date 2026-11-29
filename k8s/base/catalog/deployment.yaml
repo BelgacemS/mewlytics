@@ -29,6 +29,9 @@ spec:
           ports:
             - name: http
               containerPort: 8000
+            # gRPC API for ingestion and analytics, same process
+            - name: grpc
+              containerPort: 50051
           env:
             # Keys that verify the access tokens, fetched from auth in the mesh
             - name: AUTH_JWKS_URL

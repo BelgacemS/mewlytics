@@ -13,9 +13,11 @@ WORKDIR /app
 # Dependencies first, so this layer is reused until the lockfile changes
 COPY pyproject.toml uv.lock ./
 COPY services/catalog/pyproject.toml services/catalog/
+COPY libs/proto/pyproject.toml libs/proto/
 RUN uv sync --frozen --no-dev --package catalog --no-install-workspace
 
-# The service itself, installed as a regular package rather than editable
+# The service and the gRPC stubs, installed as regular packages rather than editable
+COPY libs/proto/src libs/proto/src
 COPY services/catalog/src services/catalog/src
 RUN uv sync --frozen --no-dev --package catalog --no-editable
 

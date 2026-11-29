@@ -1,0 +1,126 @@
+// Internal API of catalog, the owner of tournaments, teams, matches and the
+// Pokémon reference. Ingestion writes through it, analytics reads through it.
+// After any change, regenerate the stubs with scripts/gen-proto.sh.
+syntax = "proto3";
+
+package mewlytics.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service Catalog {
+  // Create or replace a Limitless tournament, matched on its external id.
+  // Entries and matches are replaced as a whole, so the call is idempotent.
+  rpc UpsertTournament(UpsertTournamentRequest) returns (UpsertTournamentResponse);
+  // Create or replace Pokémon species. Implemented with the reference (step 19).
+  rpc UpsertSpecies(UpsertSpeciesRequest) returns (UpsertSpeciesResponse);
+  // Every entry, with its team and the tournament it belongs to.
+  rpc StreamEntries(StreamRequest) returns (stream TournamentEntry);
+  // Every decided match, with the tournament it belongs to.
+  rpc StreamMatches(StreamRequest) returns (stream TournamentMatch);
+}
+
+enum Source {
+  SOURCE_UNSPECIFIED = 0;
+  SOURCE_LIMITLESS = 1;
+  // Entered by a user through the REST API, not verified
+  SOURCE_USER = 2;
+}
+
+message TeamMember {
+  // Canonical species id, mega forms included (e.g. raichu-mega-x)
+  string species = 1;
+  optional string item = 2;
+  optional string ability = 3;
+  optional string tera_type = 4;
+  repeated string moves = 5;
+}
+
+message Entry {
+  // Limitless handle. Unset in tournaments entered by users.
+  optional string player = 1;
+  string name = 2;
+  optional string country = 3;
+  optional int32 placing = 4;
+  optional int32 wins = 5;
+  optional int32 losses = 6;
+  optional int32 ties = 7;
+  // In slot order, empty when unknown
+  repeated TeamMember team = 8;
+}
+
+// A decided match: ties, double losses and byes are left out.
+message Match {
+  int32 phase = 1;
+  int32 round = 2;
+  // Games per match in this phase (1 for BO1, 3 for BO3)
+  int32 best_of = 3;
+  // Limitless handles
+  string player1 = 4;
+  string player2 = 5;
+  string winner = 6;
+}
+
+message Tournament {
+  // Limitless tournament id
+  string external_id = 1;
+  string name = 2;
+  // Scheduled start
+  google.protobuf.Timestamp date = 3;
+  string format = 4;
+  optional string organizer = 5;
+  int32 player_count = 6;
+  repeated Entry entries = 7;
+  repeated Match matches = 8;
+}
+
+message UpsertTournamentRequest {
+  Tournament tournament = 1;
+}
+
+message UpsertTournamentResponse {
+  int64 id = 1;
+  // False when an existing tournament was replaced
+  bool created = 2;
+  int32 entries = 3;
+  int32 matches = 4;
+}
+
+// Completed with the Pokémon reference (step 19).
+message Species {
+  string id = 1;
+  string name = 2;
+  repeated string types = 3;
+}
+
+message UpsertSpeciesRequest {
+  repeated Species species = 1;
+}
+
+message UpsertSpeciesResponse {
+  int32 upserted = 1;
+}
+
+message StreamRequest {
+  // Only tournaments scheduled strictly before this time. Unset: all of them.
+  google.protobuf.Timestamp until = 1;
+}
+
+// Tournament fields repeated on every streamed item, so that a client can
+// filter and group without a second call.
+message TournamentInfo {
+  int64 id = 1;
+  google.protobuf.Timestamp date = 2;
+  string format = 3;
+  Source source = 4;
+  bool verified = 5;
+}
+
+message TournamentEntry {
+  TournamentInfo tournament = 1;
+  Entry entry = 2;
+}
+
+message TournamentMatch {
+  TournamentInfo tournament = 1;
+  Match match = 2;
+}

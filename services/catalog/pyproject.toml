@@ -5,6 +5,8 @@ description = "Tournaments, teams and matches, served over REST"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.143.2",
+    "grpcio>=1.85.4",
+    "mewlytics-proto",
     "pyjwt[crypto]>=2.15.1",
     "sqlalchemy>=2.1.4",
     "uvicorn>=0.54.0",
@@ -19,3 +21,6 @@ dev = [
     "httpx2>=2.13.1",
     "pytest>=9.1.1",
 ]
+
+[tool.uv.sources]
+mewlytics-proto = { workspace = true }

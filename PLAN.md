@@ -255,7 +255,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
 
 ### E. Ingestion et gRPC (bonus gRPC)
 
-- [ ] 11. Contrat gRPC et serveur dans `catalog`
+- [x] 11. Contrat gRPC et serveur dans `catalog`
   - Objectif :
     - `proto/mewlytics/v1/catalog.proto` : package `mewlytics.v1`, service `Catalog`, méthodes `UpsertTournament`, `UpsertSpecies`, `StreamEntries` et `StreamMatches` ;
     - `scripts/gen-proto.sh` et le paquet `libs/proto` ;

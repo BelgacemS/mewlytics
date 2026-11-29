@@ -56,6 +56,12 @@ uv add --package <svc> <dependency>   # runtime dependency of one service
 uv add --dev <tool>                   # dev tool for the whole workspace
 ```
 
+After a change in `proto/`, regenerate the gRPC stubs and commit them with the `.proto` file (CI checks that they match):
+
+```sh
+scripts/gen-proto.sh
+```
+
 `uv run --package <svc>` installs the dev group of that service, not the one of the workspace root. Each service therefore declares its test tools in its own dev group (`uv add --package <svc> --dev pytest`).
 
 Run a command inside a service environment:
