@@ -1,0 +1,72 @@
+[
+ {
+  "round": 1,
+  "phase": 1,
+  "table": null,
+  "winner": -1,
+  "player1": "player-03"
+ },
+ {
+  "round": 1,
+  "phase": 1,
+  "table": 1,
+  "winner": "player-06",
+  "player1": "player-06",
+  "player2": "player-05"
+ },
+ {
+  "round": 1,
+  "phase": 1,
+  "table": 2,
+  "winner": "player-14",
+  "player1": "player-07",
+  "player2": "player-14"
+ },
+ {
+  "round": 1,
+  "phase": 1,
+  "table": 3,
+  "winner": "player-04",
+  "player1": "player-04",
+  "player2": "player-08"
+ },
+ {
+  "round": 2,
+  "phase": 1,
+  "table": 16,
+  "winner": -1,
+  "player1": "player-15",
+  "player2": "player-02"
+ },
+ {
+  "round": 6,
+  "phase": 1,
+  "table": 7,
+  "winner": 0,
+  "player1": "player-13",
+  "player2": "player-09"
+ },
+ {
+  "phase": 2,
+  "round": 7,
+  "winner": "player-09",
+  "match": "T2-1",
+  "player1": "player-09",
+  "player2": "player-10"
+ },
+ {
+  "phase": 2,
+  "round": 7,
+  "winner": "player-10",
+  "match": "T4-2",
+  "player1": "player-10",
+  "player2": "player-11"
+ },
+ {
+  "phase": 2,
+  "round": 7,
+  "winner": "player-12",
+  "match": "T16-3",
+  "player1": "player-12"
+ }
+]

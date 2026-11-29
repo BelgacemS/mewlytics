@@ -1,0 +1,34 @@
+[
+ {
+  "round": 1,
+  "phase": 1,
+  "table": 1,
+  "winner": "player-09",
+  "player1": "player-03",
+  "player2": "player-09"
+ },
+ {
+  "round": 1,
+  "phase": 1,
+  "table": 2,
+  "winner": "player-07",
+  "player1": "player-07",
+  "player2": "player-01"
+ },
+ {
+  "phase": 2,
+  "round": 7,
+  "winner": "player-05",
+  "match": "T4-2",
+  "player1": "player-05",
+  "player2": "player-06"
+ },
+ {
+  "phase": 2,
+  "round": 7,
+  "winner": "player-05",
+  "match": "T8-3",
+  "player1": "player-08",
+  "player2": "player-05"
+ }
+]

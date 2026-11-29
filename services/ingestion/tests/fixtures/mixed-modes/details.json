@@ -1,0 +1,32 @@
+{
+ "id": "fixture-mixed-modes",
+ "game": "VGC",
+ "format": "M-C",
+ "name": "Fixture tournament mixed-modes",
+ "date": "2026-10-26T23:00:00.000Z",
+ "players": 55,
+ "organizer": {
+  "id": 1,
+  "name": "Some organizer",
+  "logo": ""
+ },
+ "platform": "SWITCH",
+ "decklists": true,
+ "multideck": false,
+ "isPublic": true,
+ "isOnline": true,
+ "phases": [
+  {
+   "phase": 1,
+   "type": "SWISS",
+   "rounds": 6,
+   "mode": "BO1"
+  },
+  {
+   "phase": 2,
+   "type": "SINGLE_BRACKET",
+   "rounds": 1,
+   "mode": "BO3"
+  }
+ ]
+}

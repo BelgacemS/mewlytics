@@ -269,7 +269,7 @@ Légende : [cœur] = cœur de la méthode, à savoir défendre à l'oral. Sauf m
     - la CI échoue si on modifie le proto sans régénérer les stubs.
   - Dépend de : 6.
 
-- [ ] 12. Client et parsing Limitless
+- [x] 12. Client et parsing Limitless
   - Objectif :
     - client httpx : pagination, une requête par seconde, retries ;
     - fonctions de parsing pures :

@@ -1,0 +1,17 @@
+[project]
+name = "ingestion"
+version = "0.1.0"
+description = "Loads Limitless tournaments and PokéAPI data into catalog"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx2>=2.13.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
