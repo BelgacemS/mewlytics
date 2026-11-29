@@ -1,0 +1,1472 @@
+[
+ {
+  "name": "Player 01",
+  "country": "IN",
+  "decklist": [
+   {
+    "id": "blastoise",
+    "name": "Blastoise",
+    "item": "Blastoisinite",
+    "ability": "Torrent",
+    "attacks": [
+     "Protect",
+     "Shell Smash",
+     "Water Spout",
+     "Aura Sphere"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "sinistcha",
+    "name": "Sinistcha",
+    "item": "Coba Berry",
+    "ability": "Hospitality",
+    "attacks": [
+     "Protect",
+     "Rage Powder",
+     "Matcha Gotcha",
+     "Life Dew"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "talonflame",
+    "name": "Talonflame",
+    "item": "Sharp Beak",
+    "ability": "Gale Wings",
+    "attacks": [
+     "Protect",
+     "Tailwind",
+     "Dual Wingbeat",
+     "Flare Blitz"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "raichu",
+    "name": "Raichu",
+    "item": "Shuca Berry",
+    "ability": "Lightning Rod",
+    "attacks": [
+     "Fake Out",
+     "Nuzzle",
+     "Volt Switch",
+     "Endeavor"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "politoed",
+    "name": "Politoed",
+    "item": "Sitrus Berry",
+    "ability": "Drizzle",
+    "attacks": [
+     "Protect",
+     "Weather Ball",
+     "Muddy Water",
+     "Ice Beam"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "archaludon",
+    "name": "Archaludon",
+    "item": "Leftovers",
+    "ability": "Stamina",
+    "attacks": [
+     "Protect",
+     "Flash Cannon",
+     "Electro Shot",
+     "Dragon Pulse"
+    ],
+    "nature": "Bold",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-01",
+  "record": {
+   "wins": 0,
+   "losses": 1,
+   "ties": 0
+  },
+  "drop": 1
+ },
+ {
+  "name": "Player 02",
+  "country": "ID",
+  "decklist": [
+   {
+    "id": "incineroar",
+    "name": "Incineroar",
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "attacks": [
+     "Fake Out",
+     "Flare Blitz",
+     "Darkest Lariat",
+     "Parting Shot"
+    ],
+    "nature": "Impish",
+    "tera": null
+   },
+   {
+    "id": "gholdengo",
+    "name": "Gholdengo",
+    "item": "Life Orb",
+    "ability": "Good as Gold",
+    "attacks": [
+     "Make It Rain",
+     "Shadow Ball",
+     "Protect",
+     "Nasty Plot"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "floette-eternal",
+    "name": "Eternal Flower Floette",
+    "item": "Floettite",
+    "ability": "Flower Veil",
+    "attacks": [
+     "Dazzling Gleam",
+     "Protect",
+     "Light Of Ruin",
+     "Moonblast"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "Focus Sash",
+    "ability": "Poison Tourch",
+    "attacks": [
+     "Fake Out",
+     "Protect",
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Garchompite Z",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Dragon Pulse",
+     "Earth Power",
+     "Protect",
+     "Power Gem"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Grassy Seed",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Fake Out",
+     "Grassy Glide",
+     "High Horsepower",
+     "Wood Hammer"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-02",
+  "record": {
+   "wins": 0,
+   "losses": 2,
+   "ties": 0
+  },
+  "drop": 2
+ },
+ {
+  "name": "Player 03",
+  "country": "IN",
+  "decklist": [
+   {
+    "id": "golisopod",
+    "name": "Golisopod",
+    "item": "Golisopite",
+    "ability": "Emergency Exit",
+    "attacks": [
+     "Leech Life",
+     "Iron Head",
+     "Sucker Punch",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "archaludon",
+    "name": "Archaludon",
+    "item": "Leftovers",
+    "ability": "Stamina",
+    "attacks": [
+     "Electro Shot",
+     "Dragon Pulse",
+     "Snarl",
+     "Protect"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "pelipper",
+    "name": "Pelipper",
+    "item": "Damp Rock",
+    "ability": "Drizzle",
+    "attacks": [
+     "Weather Ball",
+     "Hurricane",
+     "Wide Guard",
+     "Helping Hand"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "basculegion-f",
+    "name": "Basculegion ♀",
+    "item": "Focus Sash",
+    "ability": "Swift Swim",
+    "attacks": [
+     "Ice Beam",
+     "Muddy Water",
+     "Shadow Ball",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "raichu",
+    "name": "Raichu",
+    "item": "Raichunite X",
+    "ability": "Lightning Rod",
+    "attacks": [
+     "Fake Out",
+     "Feint",
+     "Volt Tackle",
+     "Volt Switch"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "Electric Seed",
+    "ability": "Unburden",
+    "attacks": [
+     "Swords Dance",
+     "Poison Jab",
+     "Close Combat",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-03",
+  "record": {
+   "wins": 0,
+   "losses": 2,
+   "ties": 0
+  },
+  "drop": 2
+ },
+ {
+  "name": "Player 04",
+  "country": "CA",
+  "decklist": [
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Garchompite",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Scale Shot",
+     "Rock Slide",
+     "Stomping Tantrum",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "incineroar",
+    "name": "Incineroar",
+    "item": "Leftovers",
+    "ability": "Intimidate",
+    "attacks": [
+     "Fake Out",
+     "Parting Shot",
+     "Flare Blitz",
+     "Helping Hand"
+    ],
+    "nature": "Impish",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "Focus Sash",
+    "ability": "Poison Touch",
+    "attacks": [
+     "Fake Out",
+     "Poison Jab",
+     "Close Combat",
+     "Coaching"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Miracle Seed",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Fake Out",
+     "Grassy Glide",
+     "Wood Hammer",
+     "High Horsepower"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "kingambit",
+    "name": "Kingambit",
+    "item": "Life Orb",
+    "ability": "Defiant",
+    "attacks": [
+     "Iron Head",
+     "Sucker Punch",
+     "Kowtow Cleave",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "floette-eternal",
+    "name": "Eternal Flower Floette",
+    "item": "Floettite",
+    "ability": "Flower Veil",
+    "attacks": [
+     "Calm Mind",
+     "Dazzling Gleam",
+     "Draining Kiss",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-04",
+  "record": {
+   "wins": 3,
+   "losses": 1,
+   "ties": 0
+  },
+  "drop": 4
+ },
+ {
+  "name": "Player 05",
+  "country": "GB",
+  "decklist": [
+   {
+    "id": "pelipper",
+    "name": "Pelipper",
+    "item": "Sitrus Berry",
+    "ability": "Drizzle",
+    "attacks": [
+     "Weather Ball",
+     "Hurricane",
+     "Tailwind",
+     "Wide Guard"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "archaludon",
+    "name": "Archaludon",
+    "item": "Leftovers",
+    "ability": "Stamina",
+    "attacks": [
+     "Electro Shot",
+     "Dragon Pulse",
+     "Flash Cannon",
+     "Protect"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "grimmsnarl",
+    "name": "Grimmsnarl",
+    "item": "Light Clay",
+    "ability": "Prankster",
+    "attacks": [
+     "Light Screen",
+     "Reflect",
+     "Parting Shot",
+     "Spirit Break"
+    ],
+    "nature": "Sassy",
+    "tera": null
+   },
+   {
+    "id": "venusaur",
+    "name": "Venusaur",
+    "item": "Focus Sash",
+    "ability": "Chlorophyll",
+    "attacks": [
+     "Leaf Storm",
+     "Sleep Powder",
+     "Sludge Bomb",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "swampert",
+    "name": "Swampert",
+    "item": "Swampertite",
+    "ability": "Torrent",
+    "attacks": [
+     "Protect",
+     "Wave Crash",
+     "Earthquake",
+     "Ice Punch"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "charizard",
+    "name": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Blaze",
+    "attacks": [
+     "Weather Ball",
+     "Heat Wave",
+     "Protect",
+     "Hurricane"
+    ],
+    "nature": "Modest",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-05",
+  "record": {
+   "wins": 0,
+   "losses": 1,
+   "ties": 0
+  },
+  "drop": 1
+ },
+ {
+  "name": "Player 06",
+  "country": "FR",
+  "decklist": [
+   {
+    "id": "tyranitar",
+    "name": "Tyranitar",
+    "item": "Tyranitarite",
+    "ability": "Sand Stream",
+    "attacks": [
+     "Rock Slide",
+     "Knock Off",
+     "Dragon Dance",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "excadrill",
+    "name": "Excadrill",
+    "item": "Focus Sash",
+    "ability": "Sand Rush",
+    "attacks": [
+     "High Horsepower",
+     "Iron Head",
+     "Rock Slide",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "gholdengo",
+    "name": "Gholdengo",
+    "item": "Life Orb",
+    "ability": "Good as Gold",
+    "attacks": [
+     "Shadow Ball",
+     "Make It Rain",
+     "Nasty Plot",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "milotic",
+    "name": "Milotic",
+    "item": "Sitrus Berry",
+    "ability": "Competitive",
+    "attacks": [
+     "Scald",
+     "Ice Beam",
+     "Icy Wind",
+     "Protect"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "sinistcha",
+    "name": "Sinistcha",
+    "item": "Rocky Helmet",
+    "ability": "Hospitality",
+    "attacks": [
+     "Matcha Gotcha",
+     "Strength Sap",
+     "Rage Powder",
+     "Protect"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "staraptor",
+    "name": "Staraptor",
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "attacks": [
+     "Close Combat",
+     "Brave Bird",
+     "Tailwind",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-06",
+  "record": {
+   "wins": 3,
+   "losses": 3,
+   "ties": 0
+  },
+  "drop": 6
+ },
+ {
+  "name": "Player 07",
+  "country": null,
+  "decklist": [
+   {
+    "id": "tyranitar",
+    "name": "Tyranitar",
+    "item": "Tyranitarite",
+    "ability": "Sand Stream",
+    "attacks": [
+     "Rock Slide",
+     "Knock Off",
+     "Low Kick",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "excadrill",
+    "name": "Excadrill",
+    "item": "Focus Sash",
+    "ability": "Sand Rush",
+    "attacks": [
+     "High Horsepower",
+     "Iron Head",
+     "Rock Slide",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "gholdengo",
+    "name": "Gholdengo",
+    "item": "Life Orb",
+    "ability": "Good as Gold",
+    "attacks": [
+     "Shadow Ball",
+     "Make It Rain",
+     "Nasty Plot",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "milotic",
+    "name": "Milotic",
+    "item": "Sitrus Berry",
+    "ability": "Competitive",
+    "attacks": [
+     "Scald",
+     "Ice Beam",
+     "Icy Wind",
+     "Protect"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "sinistcha",
+    "name": "Sinistcha",
+    "item": "Rocky Helmet",
+    "ability": "Hospitality",
+    "attacks": [
+     "Matcha Gotcha",
+     "Strength Sap",
+     "Rage Powder",
+     "Protect"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "staraptor",
+    "name": "Staraptor",
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "attacks": [
+     "Close Combat",
+     "Brave Bird",
+     "Tailwind",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-07",
+  "record": {
+   "wins": 2,
+   "losses": 2,
+   "ties": 0
+  },
+  "drop": 4
+ },
+ {
+  "name": "Player 08",
+  "country": "ID",
+  "decklist": [
+   {
+    "id": "tyranitar",
+    "name": "Tyranitar",
+    "item": "Tyranitarite",
+    "ability": "Sand Stream",
+    "attacks": [
+     "Rock Slide",
+     "Knock Off",
+     "Dragon Dance",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "excadrill",
+    "name": "Excadrill",
+    "item": "Focus Sash",
+    "ability": "Sand Rush",
+    "attacks": [
+     "High Horsepower",
+     "Iron Head",
+     "Rock Slide",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "gholdengo",
+    "name": "Gholdengo",
+    "item": "Life Orb",
+    "ability": "Good as Gold",
+    "attacks": [
+     "Shadow Ball",
+     "Make It Rain",
+     "Nasty Plot",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "milotic",
+    "name": "Milotic",
+    "item": "Sitrus Berry",
+    "ability": "Competitive",
+    "attacks": [
+     "Scald",
+     "Ice Beam",
+     "Icy Wind",
+     "Protect"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "sinistcha",
+    "name": "Sinistcha",
+    "item": "Rocky Helmet",
+    "ability": "Hospitality",
+    "attacks": [
+     "Matcha Gotcha",
+     "Strength Sap",
+     "Rage Powder",
+     "Protect"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "staraptor",
+    "name": "Staraptor",
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "attacks": [
+     "Close Combat",
+     "Brave Bird",
+     "Tailwind",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": null,
+  "player": "player-08",
+  "record": {
+   "wins": 1,
+   "losses": 3,
+   "ties": 0
+  },
+  "drop": 4
+ },
+ {
+  "name": "Player 09",
+  "country": "IT",
+  "decklist": [
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Life Orb",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Rock Slide",
+     "Dragon Claw",
+     "Protect",
+     "Stomping Tantrum"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "farigiraf",
+    "name": "Farigiraf",
+    "item": "Sitrus Berry",
+    "ability": "Armor Tail",
+    "attacks": [
+     "Psychic",
+     "Helping Hand",
+     "Thunderbolt",
+     "Trick Room"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "kingambit",
+    "name": "Kingambit",
+    "item": "Focus Sash",
+    "ability": "Defiant",
+    "attacks": [
+     "Kowtow Cleave",
+     "Iron Head",
+     "Sucker Punch",
+     "Low Kick"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "sylveon",
+    "name": "Sylveon",
+    "item": "Fairy Feather",
+    "ability": "Pixilate",
+    "attacks": [
+     "Protect",
+     "Hyper Voice",
+     "Hyper Beam",
+     "Quick Attack"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "charizard",
+    "name": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Blaze",
+    "attacks": [
+     "Protect",
+     "Weather Ball",
+     "Heat Wave",
+     "Solar Beam"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "aerodactyl",
+    "name": "Aerodactyl",
+    "item": "Aerodactylite",
+    "ability": "Unnerve",
+    "attacks": [
+     "Tailwind",
+     "Dual Wingbeat",
+     "Rock Slide",
+     "Wide Guard"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": 1,
+  "player": "player-09",
+  "record": {
+   "wins": 7,
+   "losses": 2,
+   "ties": 1
+  },
+  "drop": null
+ },
+ {
+  "name": "Player 10",
+  "country": "UA",
+  "decklist": [
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "White Herb",
+    "ability": "Unburden",
+    "attacks": [
+     "Close Combat",
+     "Dire Claw",
+     "Rock Tomb",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "whimsicott",
+    "name": "Whimsicott",
+    "item": "Focus Sash",
+    "ability": "Prankster",
+    "attacks": [
+     "Protect",
+     "Encore",
+     "Moonblast",
+     "Tailwind"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "charizard",
+    "name": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Blaze",
+    "attacks": [
+     "Weather Ball",
+     "Protect",
+     "Heat Wave",
+     "Solar Beam"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "kingambit",
+    "name": "Kingambit",
+    "item": "Chople Berry",
+    "ability": "Defiant",
+    "attacks": [
+     "Sucker Punch",
+     "Iron Head",
+     "Kowtow Cleave",
+     "Low Kick"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Life Orb",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Rock Slide",
+     "Earthquake",
+     "Stomping Tantrum",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "froslass",
+    "name": "Froslass",
+    "item": "Froslassite",
+    "ability": "Cursed Body",
+    "attacks": [
+     "Blizzard",
+     "Aurora Veil",
+     "Shadow Ball",
+     "Protect"
+    ],
+    "nature": "Timid",
+    "tera": null
+   }
+  ],
+  "placing": 2,
+  "player": "player-10",
+  "record": {
+   "wins": 8,
+   "losses": 2,
+   "ties": 0
+  },
+  "drop": null
+ },
+ {
+  "name": "Player 11",
+  "country": "CO",
+  "decklist": [
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "White Herb",
+    "ability": "Unburden",
+    "attacks": [
+     "Close Combat",
+     "Dire Claw",
+     "Fake Out",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "whimsicott",
+    "name": "Whimsicott",
+    "item": "Focus Sash",
+    "ability": "Prankster",
+    "attacks": [
+     "Protect",
+     "Encore",
+     "Moonblast",
+     "Tailwind"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "charizard",
+    "name": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Blaze",
+    "attacks": [
+     "Weather Ball",
+     "Protect",
+     "Heat Wave",
+     "Solar Beam"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "kingambit",
+    "name": "Kingambit",
+    "item": "Chople Berry",
+    "ability": "Defiant",
+    "attacks": [
+     "Sucker Punch",
+     "Iron Head",
+     "Kowtow Cleave",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "garchomp",
+    "name": "Garchomp",
+    "item": "Life Orb",
+    "ability": "Rough Skin",
+    "attacks": [
+     "Rock Slide",
+     "Earthquake",
+     "Stomping Tantrum",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "froslass",
+    "name": "Froslass",
+    "item": "Froslassite",
+    "ability": "Cursed Body",
+    "attacks": [
+     "Blizzard",
+     "Aurora Veil",
+     "Shadow Ball",
+     "Protect"
+    ],
+    "nature": "Timid",
+    "tera": null
+   }
+  ],
+  "placing": 3,
+  "player": "player-11",
+  "record": {
+   "wins": 7,
+   "losses": 2,
+   "ties": 0
+  },
+  "drop": null
+ },
+ {
+  "name": "Player 12",
+  "country": "PA",
+  "decklist": [
+   {
+    "id": "tyranitar",
+    "name": "Tyranitar",
+    "item": "Tyranitarite",
+    "ability": "Sand Stream",
+    "attacks": [
+     "Rock Slide",
+     "Knock Off",
+     "Dragon Dance",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   },
+   {
+    "id": "excadrill",
+    "name": "Excadrill",
+    "item": "Focus Sash",
+    "ability": "Sand Rush",
+    "attacks": [
+     "High Horsepower",
+     "Iron Head",
+     "Rock Slide",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "gholdengo",
+    "name": "Gholdengo",
+    "item": "Life Orb",
+    "ability": "Good as Gold",
+    "attacks": [
+     "Shadow Ball",
+     "Make It Rain",
+     "Nasty Plot",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "milotic",
+    "name": "Milotic",
+    "item": "Sitrus Berry",
+    "ability": "Competitive",
+    "attacks": [
+     "Scald",
+     "Ice Beam",
+     "Icy Wind",
+     "Protect"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "sinistcha",
+    "name": "Sinistcha",
+    "item": "Rocky Helmet",
+    "ability": "Hospitality",
+    "attacks": [
+     "Matcha Gotcha",
+     "Strength Sap",
+     "Rage Powder",
+     "Protect"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "staraptor",
+    "name": "Staraptor",
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "attacks": [
+     "Close Combat",
+     "Brave Bird",
+     "Tailwind",
+     "Protect"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": 6,
+  "player": "player-12",
+  "record": {
+   "wins": 6,
+   "losses": 2,
+   "ties": 0
+  },
+  "drop": null
+ },
+ {
+  "name": "Player 13",
+  "country": null,
+  "decklist": [
+   {
+    "id": "incineroar",
+    "name": "Incineroar",
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "attacks": [
+     "Fake Out",
+     "Parting Shot",
+     "Throat Chop",
+     "Flare Blitz"
+    ],
+    "nature": "Careful",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Miracle Seed",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Fake Out",
+     "Grassy Glide",
+     "Wood Hammer",
+     "High Horsepower"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "volcarona",
+    "name": "Volcarona",
+    "item": "Grassy Seed",
+    "ability": "Flame Body",
+    "attacks": [
+     "Protect",
+     "Heat Wave",
+     "Giga Drain",
+     "Quiver Dance"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "raichu",
+    "name": "Raichu",
+    "item": "Raichunite Y",
+    "ability": "Lightning Rod",
+    "attacks": [
+     "Protect",
+     "Zap Cannon",
+     "Focus Blast",
+     "Fake Out"
+    ],
+    "nature": "Timid",
+    "tera": null
+   },
+   {
+    "id": "floette-eternal",
+    "name": "Eternal Flower Floette",
+    "item": "Floettite",
+    "ability": "Flower Veil",
+    "attacks": [
+     "Protect",
+     "Dazzling Gleam",
+     "Draining Kiss",
+     "Calm Mind"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "basculegion",
+    "name": "Basculegion",
+    "item": "Choice Scarf",
+    "ability": "Adaptability",
+    "attacks": [
+     "Wave Crash",
+     "Last Respects",
+     "Icy Wind",
+     "Soak"
+    ],
+    "nature": "Jolly",
+    "tera": null
+   }
+  ],
+  "placing": 8,
+  "player": "player-13",
+  "record": {
+   "wins": 4,
+   "losses": 3,
+   "ties": 1
+  },
+  "drop": null
+ },
+ {
+  "name": "Player 14",
+  "country": "SG",
+  "decklist": [
+   {
+    "id": "charizard",
+    "name": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Solar Power",
+    "attacks": [
+     "Heat Wave",
+     "Weather Ball",
+     "Ancient Power",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "venusaur",
+    "name": "Venusaur",
+    "item": "Focus Sash",
+    "ability": "Chlorophyll",
+    "attacks": [
+     "Sludge Bomb",
+     "Leaf Storm",
+     "Sleep Powder",
+     "Protect"
+    ],
+    "nature": "Modest",
+    "tera": null
+   },
+   {
+    "id": "gliscor",
+    "name": "Gliscor",
+    "item": "Psychic Seed",
+    "ability": "Hyper Cutter",
+    "attacks": [
+     "High Horsepower",
+     "Acrobatics",
+     "Tailwind",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "indeedee-f",
+    "name": "Indeedee ♀",
+    "item": "Lum Berry",
+    "ability": "Psychic Surge",
+    "attacks": [
+     "Follow Me",
+     "Psychic",
+     "Helping Hand",
+     "Trick Room"
+    ],
+    "nature": "Bold",
+    "tera": null
+   },
+   {
+    "id": "kingambit",
+    "name": "Kingambit",
+    "item": "Life Orb",
+    "ability": "Defiant",
+    "attacks": [
+     "Kowtow Cleave",
+     "Sucker Punch",
+     "Swords Dance",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   },
+   {
+    "id": "sneasler",
+    "name": "Sneasler",
+    "item": "White Herb",
+    "ability": "Unburden",
+    "attacks": [
+     "Close Combat",
+     "Gunk Shot",
+     "Fake Out",
+     "Protect"
+    ],
+    "nature": "Adamant",
+    "tera": null
+   }
+  ],
+  "placing": 11,
+  "player": "player-14",
+  "record": {
+   "wins": 4,
+   "losses": 3,
+   "ties": 0
+  },
+  "drop": null
+ },
+ {
+  "name": "Player 15",
+  "country": "IN",
+  "decklist": [
+   {
+    "id": "sableye",
+    "name": "Sableye",
+    "item": "Sablenite",
+    "ability": "Prankster",
+    "attacks": [
+     "Night Shade",
+     "Psych Up",
+     "Recover",
+     "Foul Play"
+    ],
+    "nature": "Impish",
+    "tera": null
+   },
+   {
+    "id": "overqwil",
+    "name": "Overqwil",
+    "item": "Leftovers",
+    "ability": "Intimidate",
+    "attacks": [
+     "Stockpile",
+     "Minimize",
+     "Barb Barrage",
+     "Protect"
+    ],
+    "nature": "Careful",
+    "tera": null
+   },
+   {
+    "id": "meowstic",
+    "name": "Meowstic",
+    "item": "Bright Powder",
+    "ability": "Prankster",
+    "attacks": [
+     "Sunny Day",
+     "Skill Swap",
+     "Yawn",
+     "Fake Out"
+    ],
+    "nature": "Calm",
+    "tera": null
+   },
+   {
+    "id": "audino",
+    "name": "Audino",
+    "item": "Chople Berry",
+    "ability": "Healer",
+    "attacks": [
+     "Life Dew",
+     "Simple Beam",
+     "Trick Room",
+     "Rain Dance"
+    ],
+    "nature": "Relaxed",
+    "tera": null
+   },
+   {
+    "id": "rillaboom",
+    "name": "Rillaboom",
+    "item": "Eject Button",
+    "ability": "Grassy Surge",
+    "attacks": [
+     "Fake Out",
+     "Grassy Glide",
+     "Wood Hammer",
+     "High Horsepower"
+    ],
+    "nature": "Brave",
+    "tera": null
+   },
+   {
+    "id": "indeedee",
+    "name": "Indeedee",
+    "item": "Focus Sash",
+    "ability": "Psychic Surge",
+    "attacks": [
+     "Expanding Force",
+     "Hyper Voice",
+     "Protect",
+     "Imprison"
+    ],
+    "nature": "Timid",
+    "tera": null
+   }
+  ],
+  "placing": 20,
+  "player": "player-15",
+  "record": {
+   "wins": 0,
+   "losses": 6,
+   "ties": 0
+  },
+  "drop": null
+ }
+]
