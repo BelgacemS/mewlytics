@@ -70,6 +70,8 @@ curl -H 'content-type: application/json' -d '{"username":"alice","password":"cor
 curl -H 'content-type: application/json' -d '{"username":"alice","password":"correct horse"}' http://127.0.0.1/api/auth/login
 ```
 
+Istio renews the mTLS certificates of the sidecars every day. After the Mac has slept for long, they may have expired without being renewed, and calls between services then fail with `503 upstream connect error`. Check with `istioctl proxy-config secret deploy/<svc> -n mewlytics` and restart the pods: `kubectl -n mewlytics rollout restart deploy`.
+
 ### Memory
 
 Measured on a MacBook Air M1 with 8 GB, Docker Desktop at 4.5 GB, minikube at 4 GB, three test pods with a sidecar (Python `http.server`), and a browser and an editor open:

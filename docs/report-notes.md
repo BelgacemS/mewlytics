@@ -72,3 +72,52 @@ Mesures (17/10/2026, Docker Desktop à 4,5 Go) :
 À reprendre pour le rapport :
 - `etape-07-curl.png` contient du texte parasite à droite de la ligne `[]%` : recadrer l'image.
 - `kubectl port-forward` contourne le mesh : le préciser quand on l'utilise comme preuve.
+
+## Palier 14 : deux services reliés
+
+Tag `v0.14.0`, 29/11/2026.
+
+Atteint : un deuxième service, `auth`, gère les comptes (inscription, connexion) et émet des jetons JWT signés en RS256. `catalog` vérifie ces jetons avec la clé publique qu'il récupère chez `auth` en REST interne (JWKS), à travers le mesh. Un utilisateur connecté peut saisir ses tournois locaux (`POST` et `GET /api/catalog/me/tournaments`), marqués `source=user` et `verified=false`.
+
+| Preuve | Commande | Capture |
+|---|---|---|
+| Graphe gateway -> catalog -> auth, avec mTLS, après un redémarrage de `catalog` pour vider le cache du JWKS | Kiali, namespace `mewlytics`, `Last 5m`, affichage `Security` | `etape-10-kiali-graph.png` |
+| Inscription puis connexion via la gateway | `curl -d '{"username":...,"password":...}' http://127.0.0.1/api/auth/register`, puis `.../login` : 201, puis un jeton | à prendre |
+| Saisie protégée via la gateway | `POST /api/catalog/me/tournaments` : 401 sans jeton ou avec un jeton altéré, 201 avec un jeton valide | à prendre |
+| Un seul appel catalog -> auth pour 40 requêtes authentifiées (cache du JWKS) | stats Envoy du sidecar de `catalog` : `pilot-agent request GET stats`, compteur `istio_requests_total` vers `auth` | |
+| La clé de signature survit au redémarrage du pod et à une deuxième exécution de `create-secrets.sh` | `kid` du JWKS identique avant et après, et un jeton émis avant le redémarrage reste valide | |
+| `auth` respecte la PSA `restricted`, configuration Istio valide | dry-run du label `enforce`, `istioctl analyze -n mewlytics` | |
+| Images `0.14.0` publiées, deux architectures | `docker buildx imagetools inspect belgacems/mewlytics-auth:0.14.0` | à prendre |
+
+Choix à justifier :
+- Jetons JWT en RS256 plutôt qu'en HS256 : seul `auth` détient la clé privée, les autres services ne reçoivent que la clé publique. Le `kid` est l'empreinte RFC 7638 de la clé : il change avec elle, ce qui prépare une rotation.
+- La clé privée vit seulement dans le Secret `auth-jwt`. `create-secrets.sh` la génère dans un dossier temporaire et ne remplace jamais un Secret existant, car une nouvelle clé invaliderait tous les jetons émis. Seul `private.pem` est monté, en lecture pour l'utilisateur de l'application uniquement (`0400` et `fsGroup`).
+- argon2id (argon2-cffi) avec les paramètres minimaux de l'OWASP (19 MiB, 2 passes), plutôt que le profil par défaut à 64 MiB par hash, trop lourd pour une limite de 256 Mi.
+- Les hashs tournent sur un pool dédié de deux threads. Une première version ne limitait que le nombre de hashs simultanés : chaque thread du serveur gardait les 19 MiB dans son arène malloc (glibc), et le pod a été tué par l'OOM à 12 connexions simultanées. Mesure à l'appui dans « Mesures ».
+- `catalog` met le JWKS en cache cinq minutes (`PyJWKClient`) et le recharge plus tôt si un jeton porte un `kid` inconnu. Jeton absent ou invalide : 401. `auth` injoignable : 503, puisque le jeton est peut-être valide.
+- Les participations d'un tournoi saisi n'ont pas de joueur rattaché, seulement un nom : un nom tapé à la main ne doit pas être fusionné avec un compte Limitless, dont le modèle estime le niveau. Le vainqueur doit avoir une équipe complète de six, les autres une équipe complète ou aucune. Ces tournois apparaissent dans la liste publique avec leur `source`, et alimenteront les statistiques mais pas le modèle.
+- Liens entre services en REST à ce palier. gRPC arrive à l'étape 11 pour l'ingestion et `analytics`.
+
+Audit du diff `v0.12.0..v0.14.0` :
+- Aucun bug bloquant.
+- `gen-jwt-keys.sh` fonctionne avec l'OpenSSL de Homebrew (3.6) et avec le LibreSSL de macOS (3.3.6).
+- Limite connue jusqu'à l'étape 18 : les bases sont en mémoire. Un redémarrage d'`auth` efface les comptes et remet les identifiants à 1, alors que `catalog` garde ses tournois. Un nouvel utilisateur peut alors reprendre l'identifiant (`sub`) d'un ancien, et voir ses tournois. Les jetons émis avant le redémarrage restent valides jusqu'à leur expiration, puisque la clé est conservée.
+- Pas de limite de débit sur l'inscription, la connexion et la saisie. Hors périmètre ; la connexion révèle aussi par son temps de réponse si un compte existe, ce que l'inscription révèle déjà (409).
+- La doc Swagger d'`auth` est publique via la gateway, comme celle de `catalog` : la décision est prévue à l'étape 24.
+- Les deux services tournent sous le ServiceAccount `default` (principal SPIFFE `sa/default`) : prévu à l'étape 20.
+- Incident relevé pendant les tests : après une longue veille du Mac, les certificats mTLS des sidecars d'`auth` et de la gateway avaient expiré sans être renouvelés (durée de vie de 24 h). Les nouveaux appels entre services échouaient en 503, alors que les connexions déjà ouvertes passaient encore. Cause supposée, non vérifiée : la suspension de la VM de Docker Desktop pendant la veille. Parade, notée dans le README : redémarrer les pods.
+
+Mesures (28 et 29/11/2026) :
+
+| Composant | Mémoire |
+|---|---|
+| `auth` au démarrage | 64 Mi |
+| `auth` après des hashs, stable jusqu'à 60 connexions simultanées | 103 à 107 Mi (limite 256 Mi) |
+| `auth` avec la première version (sémaphore), à 4, 8 puis 12 connexions simultanées | 141 Mi, 216 Mi, puis OOM |
+| `catalog` | 84 Mi (limite 192 Mi) |
+| Sidecars de `auth` et `catalog`, proxy de la gateway | 39, 48 et 37 Mi |
+| Nœud minikube, sans Kiali ni Prometheus | 2077 Mi |
+
+À reprendre pour le rapport :
+- Prendre les captures marquées « à prendre » : `curl` d'inscription et de connexion, saisie en 401 puis 201, et la page Docker Hub avec les tags `0.14.0`.
+- Le graphe Kiali montre aussi une flèche gateway -> auth : ce sont l'inscription et la connexion, pas un lien entre services.
